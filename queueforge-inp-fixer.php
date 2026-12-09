@@ -3,7 +3,7 @@
  * Plugin Name: QueueForge – Interaction to Next Paint Fixer
  * Plugin URI: https://github.com/gunjanjaswal/Queueforge-INP-Fixer
  * Description: Lowers Interaction to Next Paint (INP) by delaying heavy third-party / theme JavaScript until the first real user interaction and yielding the main thread between each script so the browser stays responsive. Includes a live INP + long-task debug overlay.
- * Version: 1.2.1
+ * Version: 1.3.0
  * Author: Gunjan Jaswal
  * Author URI: https://gunjanjaswal.me
  * License: GPLv2 or later
@@ -12,15 +12,16 @@
  * Domain Path: /languages
  * Requires at least: 5.0
  * Requires PHP: 7.4
- * Tested up to: 7.1
+ * Tested up to: 7.2
  */
 
 if (!defined('WPINC')) {
     die;
 }
 
-define('QFINP_VERSION', '1.2.1');
+define('QFINP_VERSION', '1.3.0');
 define('QFINP_FILE', __FILE__);
+define('QFINP_PRO_URL', 'https://checkout.freemius.com/plugin/30738/plan/50449/');
 
 /**
  * Activation: clear the support-notice flag so it shows once after (re)install.
@@ -502,22 +503,11 @@ function qfinp_render_settings_page()
 
         <hr>
 
-        <h2><?php esc_html_e('Upgrade to Pro', 'queueforge-inp-fixer'); ?></h2>
-        <p class="description" style="max-width:46em;"><?php esc_html_e('The free version delays all eligible scripts on first interaction. QueueForge Pro gives you per-device, per-element, and per-URL control:', 'queueforge-inp-fixer'); ?></p>
-
-        <ul style="max-width:46em;list-style:disc;margin-left:1.5em;">
-            <li><?php esc_html_e('Separate mobile / desktop fallback timeouts — aggressive on mobile, relaxed on desktop.', 'queueforge-inp-fixer'); ?></li>
-            <li><?php esc_html_e('Load-on-visible triggers (IntersectionObserver) for comments, maps, and embeds.', 'queueforge-inp-fixer'); ?></li>
-            <li><?php esc_html_e('WooCommerce-safe mode — never delay cart, checkout, or my-account pages.', 'queueforge-inp-fixer'); ?></li>
-            <li><?php esc_html_e('Per-URL disable rules for forms, schedulers, and payment gateways.', 'queueforge-inp-fixer'); ?></li>
-            <li><?php esc_html_e('Licensing, auto-updates, and priority support via Freemius.', 'queueforge-inp-fixer'); ?></li>
-        </ul>
-
-        <p>
-            <a href="https://checkout.freemius.com/plugin/30738/plan/50449/" target="_blank" class="button button-primary"><?php esc_html_e('Personal — 1 site', 'queueforge-inp-fixer'); ?></a>
-            <a href="https://checkout.freemius.com/plugin/30738/plan/50450/" target="_blank" class="button button-primary"><?php esc_html_e('Professional — 5 sites', 'queueforge-inp-fixer'); ?></a>
-            <a href="https://checkout.freemius.com/plugin/30738/plan/50451/" target="_blank" class="button button-primary"><?php esc_html_e('Agency — 25 sites', 'queueforge-inp-fixer'); ?></a>
-        </p>
+        <div class="card" style="max-width:46em;">
+            <h2><?php esc_html_e('QueueForge Pro', 'queueforge-inp-fixer'); ?></h2>
+            <p><?php esc_html_e('Pro adds separate mobile and desktop timeouts, a load-when-visible trigger, WooCommerce-safe mode, per-path rules, a page scanner with per-script rules, a real-visitor INP report stored on your own site, and a preview mode for admins.', 'queueforge-inp-fixer'); ?></p>
+            <p><a href="<?php echo esc_url(QFINP_PRO_URL); ?>" target="_blank" rel="noopener noreferrer" class="button"><?php esc_html_e('Get QueueForge Pro', 'queueforge-inp-fixer'); ?></a></p>
+        </div>
 
         <hr>
 
@@ -537,7 +527,8 @@ function qfinp_plugin_action_links($links)
 {
     $settings_link = '<a href="' . esc_url(admin_url('options-general.php?page=queueforge-inp-fixer')) . '">' . esc_html__('Settings', 'queueforge-inp-fixer') . '</a>';
     $coffee_link = '<a href="' . esc_url('https://ko-fi.com/gunjanjaswal') . '" target="_blank" style="color: #0073aa; font-weight: bold;">' . esc_html__('Support on Ko-fi', 'queueforge-inp-fixer') . '</a>';
-    array_unshift($links, $settings_link, $coffee_link);
+    $pro_link = '<a href="' . esc_url(QFINP_PRO_URL) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Get Pro', 'queueforge-inp-fixer') . '</a>';
+    array_unshift($links, $settings_link, $coffee_link, $pro_link);
     return $links;
 }
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'qfinp_plugin_action_links');

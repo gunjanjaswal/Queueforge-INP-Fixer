@@ -13,6 +13,9 @@
     var INTERACTION_EVENTS = ['keydown', 'mousedown', 'mousemove', 'touchstart', 'touchmove', 'wheel', 'scroll'];
     var listenerOpts = { passive: true, capture: true };
     var started = false;
+    // How many scripts the HTML rewrite parked. Counted at boot and again at
+    // release (footer scripts after this file are not parsed yet at boot).
+    var delayedCount = document.querySelectorAll('script[type="queueforge/javascript"]').length;
 
     /* --------------------------------------------------------------------
      * Main-thread yielding
@@ -84,6 +87,7 @@
         });
 
         var nodes = document.querySelectorAll('script[type="queueforge/javascript"]');
+        delayedCount = Math.max(delayedCount, nodes.length);
 
         var chain = Promise.resolve();
         for (var i = 0; i < nodes.length; i++) {
@@ -136,8 +140,30 @@
 
     if (cfg.debug && 'PerformanceObserver' in window) {
         var maxInteraction = 0;
+        var worstType = '';
+        var worstTarget = '';
         var blockingTime = 0;
         var badge = null;
+
+        // Short CSS selector for the element behind the worst interaction:
+        // tag#id.class, up to 3 levels. Stops climbing at the first id.
+        function shortSelector(el) {
+            var parts = [];
+            for (var depth = 0; el && el.nodeType === 1 && depth < 3; depth++) {
+                var part = el.tagName.toLowerCase();
+                if (el.id) {
+                    parts.unshift(part + '#' + el.id);
+                    break;
+                }
+                var cls = (el.getAttribute('class') || '').trim().split(/\s+/)[0];
+                if (cls) {
+                    part += '.' + cls;
+                }
+                parts.unshift(part);
+                el = el.parentElement;
+            }
+            return parts.join(' > ');
+        }
 
         function colorFor(inp) {
             if (inp <= 200) { return '#0a8754'; }   // good
@@ -151,12 +177,18 @@
                 badge.style.cssText = [
                     'position:fixed', 'z-index:2147483647', 'bottom:12px', 'right:12px',
                     'padding:6px 10px', 'border-radius:6px', 'font:12px/1.4 monospace',
-                    'color:#fff', 'box-shadow:0 2px 8px rgba(0,0,0,.3)', 'pointer-events:none'
+                    'color:#fff', 'box-shadow:0 2px 8px rgba(0,0,0,.3)', 'pointer-events:none',
+                    'max-width:90vw', 'overflow-wrap:anywhere'
                 ].join(';');
                 (document.body || document.documentElement).appendChild(badge);
             }
+            var culprit = '';
+            if (worstType) {
+                culprit = ' (' + worstType + (worstTarget ? ' on ' + worstTarget : '') + ')';
+            }
             badge.style.background = colorFor(maxInteraction);
-            badge.textContent = 'INP ~' + Math.round(maxInteraction) + 'ms · blocked ' + Math.round(blockingTime) + 'ms';
+            badge.textContent = 'INP ~' + Math.round(maxInteraction) + 'ms' + culprit +
+                ' · blocked ' + Math.round(blockingTime) + 'ms · ' + delayedCount + ' delayed';
         }
 
         try {
@@ -164,6 +196,10 @@
                 list.getEntries().forEach(function (entry) {
                     if (entry.interactionId && entry.duration > maxInteraction) {
                         maxInteraction = entry.duration;
+                        worstType = entry.name || '';
+                        // entry.target is missing in some browsers and null once
+                        // the element has left the DOM; show the event type only.
+                        worstTarget = entry.target ? shortSelector(entry.target) : '';
                         render();
                     }
                 });

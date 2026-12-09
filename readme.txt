@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/gunjanjaswal
 Tags: performance, web-vitals, inp, javascript, core-web-vitals
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -38,6 +38,20 @@ QueueForge INP Fixer attacks INP directly:
 
 INP measures how quickly the page visually responds to *every* interaction across the whole visit, not just the first one. The single biggest cause of poor INP is JavaScript executing long tasks on the main thread while the user is trying to interact. Delaying that JavaScript until it is actually needed — and breaking its execution into yield-separated chunks — is the most direct fix.
 
+= Pro features =
+
+QueueForge Pro is a paid add-on edition for sites that need finer control. Everything above stays free. Pro adds:
+
+* Separate fallback timeouts for mobile and desktop.
+* A load-when-visible trigger: delayed scripts also load when an element you choose scrolls into view.
+* WooCommerce-safe mode, which never delays scripts on cart, checkout or account pages.
+* Per-path disable rules for pages such as forms, booking pages or payment steps.
+* A page scanner that lists every script on a page and lets you set each one to delay, never delay, or load when an element is visible.
+* A real-visitor INP report: a small sample of visitors send their INP to your own site, and you see p75 INP per page for the last 28 days. Nothing goes to a third party and nothing personal is stored.
+* Preview mode, so an admin can see the optimised page before switching it on for visitors.
+
+Pro is sold through Freemius: [Get QueueForge Pro](https://checkout.freemius.com/plugin/30738/plan/50449/)
+
 = Developer-Friendly =
 
 * `qfinp_exclusions` filter to programmatically add never-delay keywords.
@@ -69,6 +83,10 @@ Yes. It rewrites the HTML as it is generated; the result can be cached normally.
 
 == Changelog ==
 
+= 1.3.0 =
+* New: the admin INP overlay now shows what caused the worst interaction. Next to the INP number you see the event type and a short selector for the element, for example "click on nav.menu > button.toggle", plus how many scripts were delayed on the page. Browsers that do not report the element show the event type only.
+* Added a short Pro section to the readme, a small box on the settings page and a "Get Pro" link in the plugin row. No notices anywhere else.
+
 = 1.2.1 =
 * Tested and confirmed compatible with WordPress 7.1.4.
 
@@ -90,6 +108,9 @@ Yes. It rewrites the HTML as it is generated; the result can be cached normally.
 * Every function, option, and the localized config object uses the qfinp prefix to avoid conflicts with other plugins.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+The admin overlay now names the event and element behind the worst interaction, and shows how many scripts were delayed. No settings change.
 
 = 1.2.0 =
 Adds an optional "load on browser idle" release so delayed scripts are ready before interaction. Off by default; nothing changes unless you enable it.
