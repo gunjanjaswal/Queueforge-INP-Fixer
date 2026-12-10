@@ -3,7 +3,7 @@
  * Plugin Name: QueueForge – Interaction to Next Paint Fixer
  * Plugin URI: https://github.com/gunjanjaswal/Queueforge-INP-Fixer
  * Description: Lowers Interaction to Next Paint (INP) by delaying heavy third-party / theme JavaScript until the first real user interaction and yielding the main thread between each script so the browser stays responsive. Includes a live INP + long-task debug overlay.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Author: Gunjan Jaswal
  * Author URI: https://gunjanjaswal.me
  * License: GPLv2 or later
@@ -12,14 +12,13 @@
  * Domain Path: /languages
  * Requires at least: 5.0
  * Requires PHP: 7.4
- * Tested up to: 7.2
  */
 
 if (!defined('WPINC')) {
     die;
 }
 
-define('QFINP_VERSION', '1.3.0');
+define('QFINP_VERSION', '1.3.1');
 define('QFINP_FILE', __FILE__);
 define('QFINP_PRO_URL', 'https://checkout.freemius.com/plugin/30738/plan/50449/');
 

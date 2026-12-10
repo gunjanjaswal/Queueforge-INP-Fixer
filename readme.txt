@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/gunjanjaswal
 Tags: performance, web-vitals, inp, javascript, core-web-vitals
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,9 @@ Yes. It rewrites the HTML as it is generated; the result can be cached normally.
 
 == Changelog ==
 
+= 1.3.1 =
+* Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
+
 = 1.3.0 =
 * New: the admin INP overlay now shows what caused the worst interaction. Next to the INP number you see the event type and a short selector for the element, for example "click on nav.menu > button.toggle", plus how many scripts were delayed on the page. Browsers that do not report the element show the event type only.
 * Added a short Pro section to the readme, a small box on the settings page and a "Get Pro" link in the plugin row. No notices anywhere else.
@@ -108,6 +111,9 @@ Yes. It rewrites the HTML as it is generated; the result can be cached normally.
 * Every function, option, and the localized config object uses the qfinp prefix to avoid conflicts with other plugins.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Housekeeping release with no feature changes.
 
 = 1.3.0 =
 The admin overlay now names the event and element behind the worst interaction, and shows how many scripts were delayed. No settings change.

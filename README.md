@@ -4,7 +4,7 @@
 
 ### Pass Core Web Vitals by fixing the metric caching plugins ignore: **Interaction to Next Paint (INP)**
 
-[![Version](https://img.shields.io/badge/version-1.3.0-2ea44f?style=for-the-badge)](https://github.com/gunjanjaswal/Queueforge-INP-Fixer)
+[![Version](https://img.shields.io/badge/version-1.3.1-2ea44f?style=for-the-badge)](https://github.com/gunjanjaswal/Queueforge-INP-Fixer)
 [![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-21759b?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-GPLv2-blue?style=for-the-badge)](LICENSE)
@@ -135,6 +135,9 @@ The free plugin delays **all** eligible scripts on first interaction. **QueueFor
 ## 📋 Changelog
 
 The full changelog lives in [`readme.txt`](readme.txt). Recent releases:
+
+### 1.3.1
+- Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
 
 ### 1.3.0
 - New: the admin INP overlay now shows what caused the worst interaction. Next to the INP number you see the event type and a short selector for the element, for example "click on nav.menu > button.toggle", plus how many scripts were delayed on the page. Browsers that do not report the element show the event type only.
