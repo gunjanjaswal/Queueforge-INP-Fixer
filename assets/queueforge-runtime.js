@@ -36,6 +36,13 @@
 
     function restoreScript(oldScript) {
         return new Promise(function (resolve) {
+            // Modern browsers skip nomodule scripts and fire no load event, so
+            // waiting for one would hold up every script after it.
+            if (oldScript.hasAttribute('nomodule') && 'noModule' in HTMLScriptElement.prototype) {
+                resolve();
+                return;
+            }
+
             var newScript = document.createElement('script');
             var wasAsync = oldScript.hasAttribute('async');
 

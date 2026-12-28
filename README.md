@@ -4,7 +4,7 @@
 
 ### Pass Core Web Vitals by fixing the metric caching plugins ignore: **Interaction to Next Paint (INP)**
 
-[![Version](https://img.shields.io/badge/version-1.3.1-2ea44f?style=for-the-badge)](https://github.com/gunjanjaswal/Queueforge-INP-Fixer)
+[![Version](https://img.shields.io/badge/version-1.3.2-2ea44f?style=for-the-badge)](https://github.com/gunjanjaswal/Queueforge-INP-Fixer)
 [![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-21759b?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-GPLv2-blue?style=for-the-badge)](LICENSE)
@@ -135,6 +135,12 @@ The free plugin delays **all** eligible scripts on first interaction. **QueueFor
 ## 📋 Changelog
 
 The full changelog lives in [`readme.txt`](readme.txt). Recent releases:
+
+### 1.3.2
+- Fix: a delayed script marked nomodule stopped every delayed script after it from loading. It is now skipped, as modern browsers expect.
+- Fix: script types written without quotes, which is common in minified HTML, are now read correctly. JSON-LD and JavaScript modules on those pages are left alone.
+- Fix: a script blocked by a consent tool could be released early if its data-type attribute came before its type attribute.
+- Fix: uninstalling now removes two leftover options.
 
 ### 1.3.1
 - Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.

@@ -3,7 +3,7 @@
  * Plugin Name: QueueForge – Interaction to Next Paint Fixer
  * Plugin URI: https://github.com/gunjanjaswal/Queueforge-INP-Fixer
  * Description: Lowers Interaction to Next Paint (INP) by delaying heavy third-party / theme JavaScript until the first real user interaction and yielding the main thread between each script so the browser stays responsive. Includes a live INP + long-task debug overlay.
- * Version: 1.3.1
+ * Version: 1.3.2
  * Author: Gunjan Jaswal
  * Author URI: https://gunjanjaswal.me
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-define('QFINP_VERSION', '1.3.1');
+define('QFINP_VERSION', '1.3.2');
 define('QFINP_FILE', __FILE__);
 define('QFINP_PRO_URL', 'https://checkout.freemius.com/plugin/30738/plan/50449/');
 
@@ -264,8 +264,8 @@ function qfinp_script_is_eligible($attrs, $inner)
     }
 
     // Only delay executable JavaScript. Leave JSON-LD, importmap, modules, etc.
-    if (preg_match('/type\s*=\s*["\']([^"\']+)["\']/i', $attrs, $tm)) {
-        $type = strtolower(trim($tm[1]));
+    if (preg_match('/(?<![\w-])type\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s"\'>]+))/i', $attrs, $tm)) {
+        $type = strtolower(trim(end($tm)));
         $ok = array('text/javascript', 'application/javascript', 'application/ecmascript', 'text/ecmascript', '');
         if (!in_array($type, $ok, true)) {
             return false;
@@ -311,9 +311,9 @@ function qfinp_optimize_html($html)
             }
 
             // Rename src so the browser does not fetch/execute it yet.
-            $new_attrs = preg_replace('/\bsrc\s*=/i', 'data-queueforge-src=', $attrs, 1);
+            $new_attrs = preg_replace('/(?<![\w-])src\s*=/i', 'data-queueforge-src=', $attrs, 1);
             // Drop any original type attribute (we set our own dummy type).
-            $new_attrs = preg_replace('/\btype\s*=\s*["\'][^"\']*["\']/i', '', $new_attrs);
+            $new_attrs = preg_replace('/(?<![\w-])type\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s"\'>]+)/i', '', $new_attrs);
 
             // NOTE: This is not resource enqueuing. It rewrites a <script> tag
             // that is *already present* in the generated page so the browser

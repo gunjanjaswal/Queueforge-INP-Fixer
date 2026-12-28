@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/gunjanjaswal
 Tags: performance, web-vitals, inp, javascript, core-web-vitals
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,12 @@ Yes. It rewrites the HTML as it is generated; the result can be cached normally.
 
 == Changelog ==
 
+= 1.3.2 =
+* Fix: a delayed script marked nomodule stopped every delayed script after it from loading. It is now skipped, as modern browsers expect.
+* Fix: script types written without quotes, which is common in minified HTML, are now read correctly. JSON-LD and JavaScript modules on those pages are left alone.
+* Fix: a script blocked by a consent tool could be released early if its data-type attribute came before its type attribute.
+* Fix: uninstalling now removes two leftover options.
+
 = 1.3.1 =
 * Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
 
@@ -111,6 +117,9 @@ Yes. It rewrites the HTML as it is generated; the result can be cached normally.
 * Every function, option, and the localized config object uses the qfinp prefix to avoid conflicts with other plugins.
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+Fixes delayed scripts that never loaded on some sites, and scripts blocked by a consent tool being released too early.
 
 = 1.3.1 =
 Housekeeping release with no feature changes.
